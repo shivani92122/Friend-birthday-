@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 17th Birthday ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #10051a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ---------- GENERAL ---------- */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.content {
+    width: min(900px, 100%);
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-size: clamp(3rem, 12vw, 7rem);
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: clamp(2rem, 7vw, 4rem);
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4f91, #ff8fb8);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 25px rgba(255, 79, 145, .5);
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.small {
+    opacity: .8;
+    margin-top: 12px;
+}
+
+/* ---------- OPENING ---------- */
+
+#opening {
+    background:
+        radial-gradient(circle at top, #561b65, transparent 50%),
+        linear-gradient(135deg, #12051c, #290b35);
+}
+
+.opening-title {
+    animation: titleIn 2s ease forwards;
+}
+
+.date {
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    color: #ffd1e3;
+}
+
+.age {
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+
+/* ---------- WISHES ---------- */
+
+#wishes {
+    background: linear-gradient(135deg, #21071f, #451034);
+}
+
+.wishes-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.wish {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 20px;
+    padding: 22px;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.wish:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,.14);
+}
+
+/* ---------- LETTER ---------- */
+
+#letter {
+    background: linear-gradient(135deg, #170719, #351126);
+}
+
+.envelope {
+    width: 260px;
+    height: 180px;
+    background: #ff7da9;
+    margin: 30px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(255,100,160,.5);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ff9cbc;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+}
+
+.letter-paper {
+    display: none;
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: #fff8fb;
+    color: #4b1830;
+    border-radius: 15px;
+    text-align: left;
+    animation: letterOpen 1s ease;
+}
+
+.letter-paper.show {
+    display: block;
+}
+
+/* ---------- CAKE ---------- */
+
+#cake {
+    background: radial-gradient(circle, #521a42, #130615);
+}
+
+.cake {
+    position: relative;
+    width: 240px;
+    height: 180px;
+    margin: 50px auto 20px;
+}
+
+.layer {
+    position: absolute;
+    left: 0;
+    width: 240px;
+    height: 60px;
+    border-radius: 15px;
+}
+
+.layer.bottom {
+    bottom: 0;
+    background: #d85b91;
+}
+
+.layer.middle {
+    bottom: 45px;
+    background: #f184ad;
+}
+
+.layer.top {
+    bottom: 90px;
+    background: #ffb2cc;
+}
+
+.candle {
+    position: absolute;
+    width: 15px;
+    height: 65px;
+    background: #fff;
+    left: 112px;
+    bottom: 145px;
+    border-radius: 5px;
+}
+
+.flame {
+    position: absolute;
+    width: 24px;
+    height: 35px;
+    background: #ffd45a;
+    border-radius: 50% 50% 50% 10%;
+    transform: rotate(45deg);
+    top: -27px;
+    left: -5px;
+    animation: flicker .3s infinite alternate;
+}
+
+.flame.off {
+    display: none;
+}
+
+.cake-cut {
+    animation: cakeCut 1s ease forwards;
+}
+
+/* ---------- FINAL ---------- */
+
+#final {
+    background:
+        radial-gradient(circle at center, #681b54, #150519 70%);
+}
+
+.final-text {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: auto;
+}
+
+.big-heart {
+    font-size: 6rem;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 15px;
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 10;
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 2;
+    animation: sparkle 1.5s linear forwards;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes titleIn {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(0);
+        opacity: 1;
+    }
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(40deg) scale(.9);
+    }
+    to {
+        transform: rotate(50deg) scale(1.1);
+    }
+}
+
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cakeCut {
+    50% {
+        transform: rotate(5deg);
+    }
+    100% {
+        transform: rotate(0);
+    }
+}
+
+@media(max-width:600px) {
+    .envelope {
+        width: 220px;
+        height: 150px;
+    }
+
+    .cake {
+        transform: scale(.8);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= OPENING ================= -->
+
+<section id="opening" class="screen active">
+
+    <div class="content">
+
+        <div class="opening-title">
+
+            <div style="font-size:4rem;">🎀</div>
+
+            <h1>Happy Birthday</h1>
+
+            <h2>Best Friend ❤️</h2>
+
+            <div class="date">
+                21 / 08 / 2026
+            </div>
+
+            <div class="age">
+                ✨ Your 17th Birthday ✨
+            </div>
+
+        </div>
+
+        <p class="small">
+            I made something special for you...
+        </p>
+
+        <button onclick="nextScreen('wishes')">
+            Open Your Birthday Gift 💝
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= 17 WISHES ================= -->
+
+<section id="wishes" class="screen">
+
+    <div class="content">
+
+        <h2>17 Wishes For You 💖</h2>
+
+        <p>Because one wish isn't enough for someone special.</p>
+
+        <div class="wishes-box">
+
+            <div class="wish">🌸 May your smile always stay bright.</div>
+            <div class="wish">✨ May your dreams become reality.</div>
+            <div class="wish">💖 May happiness follow you everywhere.</div>
+            <div class="wish">🌙 May your nights be peaceful.</div>
+            <div class="wish">🌈 May every difficult day become easier.</div>
+            <div class="wish">🦋 May you always keep your beautiful heart.</div>
+            <div class="wish">⭐ May you achieve everything you work for.</div>
+            <div class="wish">💫 May life surprise you beautifully.</div>
+            <div class="wish">🌷 May you always have reasons to smile.</div>
+            <div class="wish">🥰 May you always be surrounded by good people.</div>
+            <div class="wish">🎀 May this year bring unforgettable memories.</div>
+            <div class="wish">☀️ May every morning bring new hope.</div>
+            <div class="wish">💎 May you always know your worth.</div>
+            <div class="wish">🌻 May you never stop believing in yourself.</div>
+            <div class="wish">🎁 May your heart receive everything it deserves.</div>
+            <div class="wish">🫶 May our friendship create many more memories.</div>
+            <div class="wish">❤️ And most importantly, may you always be happy.</div>
+
+        </div>
+
+        <button onclick="nextScreen('letter')">
+            There's A Letter For You 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LETTER ================= -->
+
+<section id="letter" class="screen">
+
+    <div class="content">
+
+        <h2>A Little Surprise 💌</h2>
+
+        <p>Tap the envelope...</p>
+
+        <div class="envelope" onclick="openLetter()"></div>
+
+        <div id="letterPaper" class="letter-paper">
+
+            <h2>Dear Best Friend ❤️</h2>
+
+            <p>
+                Today isn't just another day. It's the day someone
+                incredibly special came into this world.
+            </p>
+
+            <br>
+
+            <p>
+                I don't always know how to put feelings into words,
+                but I want you to know that your presence in my life
+                means more than you probably realize.
+            </p>
+
+            <br>
+
+            <p>
+                Thank you for the laughs, the memories, the random
+                conversations, the silly moments and all those little
+                things that somehow became unforgettable memories.
+            </p>
+
+            <br>
+
+            <p>
+                As you turn 17, I hope you never forget how special
+                you are. Keep dreaming, keep smiling, keep being
+                yourself and never stop believing in the person you
+                are becoming.
+            </p>
+
+            <br>
+
+            <p>
+                No matter how much life changes, I hope we always
+                have a reason to look back and smile at the memories
+                we made together.
+            </p>
+
+            <br>
+
+            <p style="text-align:right;">
+                With lots of love and best wishes,<br>
+                <strong>Your Best Friend ❤️</strong>
+            </p>
+
+        </div>
+
+        <button onclick="nextScreen('cake')">
+            One More Surprise 🎂
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CAKE ================= -->
+
+<section id="cake" class="screen">
+
+    <div class="content">
+
+        <h2>Make A Wish 🎂</h2>
+
+        <p id="cakeInstruction">
+            Close your eyes... make a wish... ✨
+        </p>
+
+        <div class="cake" id="cakeObject">
+
+            <div class="layer bottom"></div>
+            <div class="layer middle"></div>
+            <div class="layer top"></div>
+
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+            </div>
+
+        </div>
+
+        <button onclick="blowCandle()">
+            Blow The Candle 🕯️
+        </button>
+
+        <button onclick="cutCake()" id="cutButton" style="display:none;">
+            Cut The Cake 🎂
+        </button>
+
+        <button onclick="nextScreen('final')" id="finalButton" style="display:none;">
+            Your Last Surprise ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section id="final" class="screen">
+
+    <div class="content">
+
+        <div class="big-heart">❤️</div>
+
+        <h2>One Last Thing...</h2>
+
+        <div class="final-text">
+
+            <p>
+                If you ever wonder how much your friendship means to me,
+                just remember this little birthday surprise.
+            </p>
+
+            <br>
+
+            <p>
+                Some people enter our lives and quietly become one of
+                the most beautiful parts of it.
+            </p>
+
+            <br>
+
+            <p>
+                You're one of those people.
+            </p>
+
+            <br>
+
+            <p>
+                I hope your 17th year gives you countless reasons to
+                smile, beautiful memories to keep and dreams that come
+                true one by one.
+            </p>
+
+            <br>
+
+            <h2>
+                Happy 17th Birthday,<br>
+                Best Friend ❤️
+            </h2>
+
+            <p>
+                Here's to another year of memories, laughter,
+                crazy moments and friendship. 🫶
+            </p>
+
+        </div>
+
+        <button onclick="restart()">
+            Replay The Surprise ✨
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* ================= SCREEN CONTROL ================= */
+
+function nextScreen(id) {
+
+    document.querySelectorAll(".screen")
+        .forEach(screen => screen.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    createHeartExplosion();
+}
+
+
+/* ================= LETTER ================= */
+
+function openLetter() {
+
+    document.getElementById("letterPaper")
+        .classList.add("show");
+
+    createHeartExplosion();
+}
+
+
+/* ================= CANDLE ================= */
+
+function blowCandle() {
+
+    const flame = document.getElementById("flame");
+
+    flame.classList.add("off");
+
+    document.getElementById("cakeInstruction").innerHTML =
+        "✨ Wish made! Now let's cut the cake! ✨";
+
+    document.getElementById("cutButton")
+        .style.display = "inline-block";
+
+    createHeartExplosion();
+}
+
+
+/* ================= CAKE CUT ================= */
+
+function cutCake() {
+
+    document.getElementById("cakeObject")
+        .classList.add("cake-cut");
+
+    document.getElementById("cutButton")
+        .style.display = "none";
+
+    document.getElementById("finalButton")
+        .style.display = "inline-block";
+
+    document.getElementById("cakeInstruction").innerHTML =
+        "🎂 Cake cut! Let the celebration begin! 💖";
+
+    createHeartExplosion();
+}
+
+
+/* ================= HEARTS ================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = [
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "💞",
+        "💘",
+        "💝"
+    ];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (18 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+
+/* Continuous hearts */
+
+setInterval(createHeart, 500);
+
+
+/* ================= SPARKLES ================= */
+
+function createSparkle() {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+        Math.random() * 100 + "vh";
+
+    sparkle.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => {
+        sparkle.remove();
+    }, 1500);
+}
+
+setInterval(createSparkle, 250);
+
+
+/* ================= HEART EXPLOSION ================= */
+
+function createHeartExplosion() {
+
+    for (let i = 0; i < 25; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left =
+                (40 + Math.random() * 20) + "vw";
+
+            heart.style.bottom =
+                (35 + Math.random() * 20) + "vh";
+
+            heart.style.animationDuration =
+                (2 + Math.random() * 2) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 4000);
+
+        }, i * 60);
+    }
+}
+
+
+/* ================= RESTART ================= */
+
+function restart() {
+
+    document.querySelectorAll(".screen")
+        .forEach(screen => screen.classList.remove("active"));
+
+    document.getElementById("opening")
+        .classList.add("active");
+
+    document.getElementById("flame")
+        .classList.remove("off");
+
+    document.getElementById("cutButton")
+        .style.display = "none";
+
+    document.getElementById("finalButton")
+        .style.display = "none";
+
+    document.getElementById("letterPaper")
+        .classList.remove("show");
+
+    document.getElementById("cakeObject")
+        .classList.remove("cake-cut");
+
+    document.getElementById("cakeInstruction").innerHTML =
+        "Close your eyes... make a wish... ✨";
+}
+
+</script>
+
+</body>
+</html>
